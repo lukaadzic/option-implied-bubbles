@@ -10,6 +10,8 @@ store (the same source the dashboard fetches at runtime) and draws:
   - the product name and site URL
 
 Reproducible: `python3 scripts/render-og.py` regenerates public/og.png.
+Needs Pillow (`pip install pillow`, deliberately not in research/requirements.txt)
+and the Montserrat static TTFs in ~/.fonts or OG_FONT_DIR.
 """
 
 from __future__ import annotations
@@ -34,6 +36,7 @@ SPX_URL = (
 # with (SUMMARY_TAU_INDEX = 2 in src/hooks/useDashboardData.ts).
 TAU_INDEX = 2
 OPTION_TYPE = "combined"
+PERCENT_SANITY_LIMIT = 100
 
 W, H = 1200, 630
 
@@ -64,8 +67,13 @@ def load_spx() -> list[float]:
         group = point["bubble_estimates"]["daily_grouped"][TAU_INDEX]
         mu = group[OPTION_TYPE]["mu"]
         price = point["stock_prices"]["adjusted"]
-        if price:
-            series.append(mu / price * 100.0)
+        if not price or price <= 0:
+            continue
+        pct = mu / price * 100.0
+        # Same guard as bubblePercent() in src/types/bubbleData.ts, so the
+        # card's percentile matches the summary panel's.
+        if abs(pct) <= PERCENT_SANITY_LIMIT:
+            series.append(pct)
     if not series:
         raise SystemExit("no series points")
     return series
