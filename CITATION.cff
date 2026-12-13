@@ -13,7 +13,7 @@ repository-code: >-
 url: https://financial-bubble.vercel.app
 abstract: >-
   An interactive dashboard and reference estimator for option-implied financial
-  bubble detection, covering the S&P 500 and 26 US equities from 1996 to 2023.
+  bubble detection, covering the S&P 500 and 25 US-listed stocks from 1996 to 2023.
   Fundamental value is recovered from the cross-section of option prices rather
   than assumed from a pricing model, following Jarrow and Kwok (2021). Includes
   a Python implementation of the estimator's core identity and a synthetic-data
