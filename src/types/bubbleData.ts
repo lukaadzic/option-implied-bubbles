@@ -172,7 +172,9 @@ export const STOCK_NAMES: Record<StockCode, string> = {
 	NVDA: "NVIDIA",
 	T: "AT&T",
 	TSLA: "Tesla",
-	TWTR: "X (Twitter)",
+	// Not "X": the series ends Oct 2022 when Twitter went private, and X never
+	// had listed options. FB is the opposite case, renamed to Meta while listed.
+	TWTR: "Twitter",
 	WFC: "Wells Fargo",
 	XOM: "ExxonMobil",
 };
