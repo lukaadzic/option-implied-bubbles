@@ -63,9 +63,9 @@ export function Dashboard() {
 						Option-implied bubble estimates
 					</h1>
 					<p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-						Daily estimates of how far 26 US equities and the S&amp;P 500 traded
-						from the fundamental value implied by their option prices, 1996 to
-						2023. Method from{" "}
+						Daily estimates of how far 25 US-listed stocks and the S&amp;P 500
+						traded from the fundamental value implied by their option prices,
+						1996 to 2023. Method from{" "}
 						<a
 							href="https://doi.org/10.1002/jae.2862"
 							target="_blank"

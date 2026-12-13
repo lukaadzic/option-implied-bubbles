@@ -5,7 +5,7 @@
 <p><strong>Measuring how far the market traded from what its own options said it was worth.</strong></p>
 
 <p>
-Daily bubble estimates for the S&P 500 and 26 US equities, 1996&ndash;2023,<br/>
+Daily bubble estimates for the S&P 500 and 25 US-listed stocks, 1996&ndash;2023,<br/>
 implementing the estimator from <a href="https://doi.org/10.1002/jae.2862">Jarrow &amp; Kwok (2021)</a>, <em>Journal of Applied Econometrics</em>.
 </p>
 
